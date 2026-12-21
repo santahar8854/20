@@ -1,0 +1,332 @@
+/**
+ * Changelog:
+ * 
+ * 05/11/2026 - added function to try to remove "undefined" from WP Data Tables headings
+ * 08/28/2024 - removed new WOW().init();
+ * 08/28/2024 - removed a bunch of commented stuff from scroller
+ */
+
+// display 'back to top' button after 500px worth of scrolling
+window.onscroll = function() {scrollFunction(); };
+function scrollFunction() {
+    if (!document.getElementById("body").classList.contains("home")) {
+        if (document.body.scrollTop > 500 || document.documentElement.scrollTop > 500) {
+            document.getElementById("eecsTopBtn").style.display = "block";
+        } else {
+            document.getElementById("eecsTopBtn").style.display = "none";
+        }
+    }
+}
+// When the user clicks on the button, scroll to the top of the document
+function topFunction() {
+  document.body.scrollTop = 0;
+  document.documentElement.scrollTop = 0;
+}
+
+/* Add front end javascript here as neeeded */
+jQuery(document).ready(function(){
+    
+    var enlargeEECSImage = function() {
+        // get id from image
+        var attr = jQuery(this).attr("id");
+        if (typeof attr !== typeof undefined && attr !== false) {
+            var iid = jQuery(this).attr("id");
+        } else {
+            var iid = jQuery(this).next(".single_image_enlarge").attr("id");
+        }
+        // set image source
+        isrc = jQuery(this).src;
+        // set var for model based on ID
+        encModal = jQuery("#modal-" + iid);
+        // set modal display to block
+        encModal.show();
+        encModal.css({"display" : "flex"});
+        // set caption text to image
+        // jQuery("image-" + iid).src = isrc;
+        //console.log(iid);
+    };
+    
+    jQuery(".single_image_enlarge").click(enlargeEECSImage); // enlarge when button is clicked
+    jQuery(".img_image_enlarge").click(enlargeEECSImage); // enlarge when image is click
+    jQuery(".enc_modal").click(function() {
+        jQuery(".enc_modal").hide();
+    });
+
+    /* slick gallery slider */
+    jQuery('.cbdenc-gallery').slick({
+        dots:true,
+        infinite:false,
+        slidesToShow:1
+        //arrows:true
+    });
+    jQuery('.slick-prev').html('');
+    jQuery('.slick-next').html('');
+    
+    /* collapse some menus */
+    // handle sidebar menu collapse and expand
+    jQuery('.side-menu-lever').click(function() {
+        var childMenu = jQuery(this).next('ul.main-menu-child');
+        if (jQuery(this).hasClass("side-menu-active")) {
+            childMenu.addClass("eecs_collapse_most");
+            jQuery(this).removeClass("side-menu-active");
+            jQuery(this).text('+');
+        } else {
+            childMenu.removeClass("eecs_collapse_most");
+            jQuery(this).addClass("side-menu-active");
+            jQuery(this).html('&mdash;');
+        }
+    });
+    
+    // if we have advanced gutenberg tables, let's see if we can make mobile versions
+    if (jQuery('table.advgb-table-frontend.mobileYes').length) {
+        var table_no = 0;
+        jQuery('table.advgb-table-frontend.mobileYes').each(function(){
+            table_no++;
+            var tableId = 'mobileTable' + table_no;
+            jQuery(this).attr('id', tableId).addClass('desktopTable');
+            // we don't actually need the next two lines
+            var rowCount = jQuery('#' + tableId + ' tr').length;
+            var colCount = jQuery('#' + tableId + ' tr:nth-child(1) td').length;
+            var dataArray = new Array();
+            var content = "";
+            jQuery('#' + tableId + ' td').each(function(){
+                content = jQuery(this).html();
+                dataArray.push(content);
+            });
+            var layout = "";
+            if (jQuery(this).hasClass('mobileTable-2-2-50')) {
+                layout += " mobileTable-2-2-50";
+            }
+            if (jQuery(this).hasClass('mobileTableCenter')) {
+                layout += " mobileTableCenter";
+            }
+            var newElem = "";
+            newElem = "<div class='table-flex" + layout + " mobileTable'>";
+            var daCount = dataArray.length;
+            var cellNo = 0;
+            var colNo = 2;
+            for (d = 0; d < daCount; d++) {
+                if (cellNo == 0) {
+                    newElem += "<div>";
+                }
+                cellNo++;
+                newElem += dataArray[d];
+                if (cellNo == colNo) {
+                    newElem += "</div>";
+                    cellNo = 0;
+                }
+            }
+            if (cellNo >0) {
+                newElem += "</div>";
+            }
+            newElem += "</div>";
+            jQuery(newElem).insertAfter('#' + tableId);
+        });
+    }
+
+    // EECS People List block - alpha nav / alphabet menu
+    // show alpha lists on letter click
+    jQuery(".people-letter").click(function() {
+      jQuery(".people-letter").removeClass("letter-on"); // remove letter-on class from all letters
+      jQuery(this).addClass("letter-on"); // add letter-on class to selected letter
+      var letter = jQuery(this).html();
+      console.log(letter);
+      jQuery(".eecs_person_wrapper").hide(); // hide all people
+      jQuery("[data-letter='" + letter + "']").show(); // unhide/show those with the selected letter
+    });
+
+    /***************************************************/
+    /* ACCESSIBILITY & PUBLISHPRESS IMAGES SLIDER
+    /***************************************************/
+
+    // if the page has an images slider and it has the added style "eecs-style"
+    // hide title/text and add text to image as alt
+    if (jQuery('.advgb-images-slider-block.eecs-style').length > 0) {
+        jQuery('.advgb-images-slider-block.eecs-style .advgb-image-slider-item').each(function() {
+            var ititle = jQuery(this).find("p.advgb-image-slider-text").text(); // get paragraph text from slide
+            ititle = ititle.replace(/['"]/g, '\\$&');
+            var iimg = jQuery(this).find('img'); // get slide image
+            jQuery(iimg).attr('alt', ititle); // add paragraph text to image as alt
+            jQuery(this).find("p.advgb-image-slider-text").remove(); // remove paragraph
+            jQuery(this).find(".advgb-image-slider-title").remove(); // remove paragraph
+        });
+    }
+
+    // if the slider's style wants centered text, give it to it
+    if (jQuery('.advgb-image-slider-item-info').length > 0) {
+        jQuery('.advgb-image-slider-item-info').each(function() {
+            if (jQuery(this)[0].style.alignItems && jQuery(this)[0].style.alignItems == "center") {
+                jQuery(this).find('p.advgb-image-slider-text').css('text-align', 'center');
+            }
+        });
+    }
+    // if slider's text is white, put some darkness behind it
+    if (jQuery('.advgb-image-slider-text').length > 0) {
+        console.log("got text");
+        jQuery('.advgb-image-slider-text').each(function() {
+            console.log(jQuery(this).css('color'));
+            if (jQuery(this).css('color') == "#fff" || jQuery(this).css('color') == "rgb(255, 255, 255)") {
+                jQuery(this).addClass('image-slider-gradient');
+                jQuery(this).css('top', '-6px');
+                jQuery(this).css('width', '100%');
+            }
+        });
+    }
+
+    /*
+    <div class="advgb-image-slider-item-info" style="justify-content:flex-end;align-items:center">
+<p class="advgb-image-slider-text">The ECE Expeditions group along with HPE engineers and staff outside the HPE Corporate Headquarters in Spring, TX. Photo courtesy of HPE.</p>
+</div>*/
+
+});
+
+jQuery(window).load(function() {
+
+    /***************************************************/
+    /* ACCESSIBILITY                                   */
+    /***************************************************/
+
+    // Try to remove "undefined" from aria-labels in WP Data Table headings
+    // we have to put a timer on this, so it might not pass accessibility tests
+    setTimeout(function() {
+        if (jQuery('.wdtheader').length > 0) {
+            jQuery('th.wdtheader').each(function(){
+                var tlabel = jQuery(this).html();
+                tlabel = tlabel.trim();
+                var alabel = jQuery(this).attr('aria-label');
+                alabel = alabel.trim();
+                alabel = alabel.replace("&amp;", "&");
+                alabel = alabel.replace("undefined", "");
+                jQuery(this).attr('aria-label', alabel);
+
+            });
+        }
+    }, 5000); // 5 seconds
+
+    // If the page has GetWid accordions, look for links in the expandable bits
+    // add tabindex="-1" to all links
+    if (jQuery(".wp-block-getwid-accordion__content").length > 0) {
+        jQuery('.wp-block-getwid-accordion__content').each(function(){
+            jQuery('.wp-block-getwid-accordion__content').each(function() {
+                jQuery(this).find('a').attr('tabindex', -1);
+            });
+        });
+    }
+
+    // add aria-label to Instagram iframe on https://cse.engin.umich.edu/academics/undergraduate/undergraduate-advising/
+    if (jQuery(".instagram-media").length > 0) {
+        jQuery('.instagram-media').each(function() {
+            jQuery(this).attr('aria-label', 'Instagram Feed');
+        });
+    }
+
+    // add aria label to flickr embeds - DOESN'T WORK
+    if (jQuery(".flickr-embed-frame").length > 0) {
+        console.log("1");
+        jQuery('.flickr-embed-frame').each(function() {
+            console.log("2");
+           jQuery(this).attr('aria-label', 'Flickr Slideshow');
+        });
+    }
+    // add aria label to flickr embeds - DOESN'T WORK
+    if (jQuery("iframe").length > 0) {
+        jQuery('iframe').each(function() {
+           jQuery(this).attr('aria-label', 'Flickr Slideshow');
+        });
+    }
+
+    // add aria label to issuu - DOESN'T WORK
+    if (jQuery(".kOjDkK").length > 0) {
+        jQuery(".kOjDkK").attr('aria-label', 'Issuu website');
+    }
+
+    // check for twitter feed
+    /*
+    if (jQuery('.twitter-timeline-rendered').length > 0) {
+        let twit_ht = jQuery('.twitter-timeline-rendered').height();
+        if (twit_ht < 30) {
+            jQuery('.twitter-timeline-rendered').append('<span style="font-size:14px; display:block; margin-bottom:6px;">please log into X and refresh this page to view feed</span>');
+        }
+    }
+        */
+
+    // Show hidden articles when "Show All" or "Show More" link is clicked
+    jQuery(".eecs-news-cat-more").click(function() {
+      jQuery(this).addClass('eecs-hide-article');
+      jQuery('.newshome_feed_row.eecs-hide-article').removeClass('eecs-hide-article');
+    });
+
+    // Old version of script above; still used by template: news-by-person.php
+    // show all hidden articles if news_cat_more is clicked
+    jQuery(".news_cat_more").click(function() {
+        // set display of all links (articles) to flex
+        jQuery(".newshome_feed.news_category a").css("display", "flex");
+        // hide show all link
+        jQuery(this).hide();
+    });
+
+});
+
+/*
+document.addEventListener("DOMContentLoaded", () => {
+  const container = document.getElementById("tweet-container");
+  const handle = container.dataset.twitterHandle;
+
+  if (!handle || typeof IntersectionObserver === 'undefined') return;
+
+  function setupObserver() {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          console.log("Container is visible. Embedding tweet.");
+          embedTimelineWithBackoff(handle, container);
+          obs.unobserve(container);
+        }
+      });
+    }, {
+      root: null,
+      rootMargin: "0px",
+      threshold: 1.0
+    });
+
+    observer.observe(container);
+  }
+
+  if (typeof twttr !== "undefined" && twttr.ready) {
+    twttr.ready(() => {
+      console.log("twttr is ready.");
+      setupObserver();
+    });
+  } else {
+    console.warn("twttr is not ready yet.");
+  }
+
+  function embedTimelineWithBackoff(handle, container, maxRetries = 5) {
+    let attempt = 0;
+
+    function tryEmbed(delay) {
+      console.log(`Trying to embed in ${delay}ms`);
+      setTimeout(() => {
+        twttr.widgets.createTimeline(
+          { sourceType: "profile", screenName: handle },
+          container,
+          { height: 700 }
+        ).then(() => {
+          console.log(`Successfully embedded timeline for @${handle}`);
+        }).catch(() => {
+          attempt++;
+          if (attempt <= maxRetries) {
+            const nextDelay = Math.pow(2, attempt) * 1000 + Math.random() * 1000;
+            console.warn(`Embed failed (attempt ${attempt}). Retrying in ${Math.round(nextDelay)}ms.`);
+            tryEmbed(nextDelay);
+          } else {
+            console.error("Max retries reached. Giving up.");
+          }
+        });
+      }, delay);
+    }
+
+    tryEmbed(0);
+  }
+});
+*/

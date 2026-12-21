@@ -1,0 +1,742 @@
+/**
+ * #.# Common SCSS
+ *
+ * Can include things like variables and mixins
+ * that are used across the project.
+*/
+/** EECS LANDING NO CARDS BLOCK **/
+.elnoc {
+  position: relative;
+  padding-top: 150px;
+  padding-bottom: 3.25rem;
+  font-family: "IBM Plex Sans", Arial, Verdana, sans-serif;
+  min-height: 530px;
+  margin-bottom: 1em; 
+}
+.elnoc a {
+  text-decoration: none; 
+}
+.elnoc_background {
+  min-height: 530px;
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: cover;
+  position: absolute;
+  top: 0;
+  width: 100%; 
+}
+.elnoc_main_wrapper {
+  background-color: rgba(19, 21, 22, 0.67);
+  color: #ffffff;
+  margin: 0 auto;
+  max-width: 700px;
+  padding: 1.2rem;
+  position: relative;
+  z-index: 1; 
+}
+h2.elnoc_title {
+  font-family: "IBM Plex Sans Condensed", Arial, Verdana, sans-serif;
+  font-weight: var(--eecs-medium);
+  font-size: 2.75rem;
+  color: #ffffff !important;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.elnoc_body {
+  font-size: 1.15rem;
+  line-height: 1.55; 
+}
+.wp-admin .elnoc {
+  margin-top: 50px; 
+}
+
+/* RESPONSIVE EL2C */
+/* was 1280 */
+@media all and (max-width: 1180px) {
+  .elnoc {
+    position: relative;
+    padding-top: 10rem;
+    /* was 18rem */
+    padding-bottom: 4.1rem; 
+  }
+  .elnoc_main_wrapper {
+    max-width: 620px; 
+  }
+  h2.elnoc_title {
+    font-size: 2rem;
+    margin-bottom: 1rem; 
+  }
+  .elnoc_body {
+    font-size: 1rem; 
+  } 
+}
+@media all and (max-width: 767px) {
+  .elnoc {
+    margin: 0 auto 10px auto;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    padding-top: 50px;
+    /* was 250 */
+    padding-bottom: 0;
+    min-height: 360px; 
+  }
+  .elnoc_background {
+    min-height: 360px; 
+  }
+}
+
+/**
+ * #.# Common SCSS
+ *
+ * Can include things like variables and mixins
+ * that are used across the project.
+*/
+/**
+ * #.# Common SCSS
+ *
+ * Can include things like variables and mixins
+ * that are used across the project.
+*/
+/** Div Cover BLOCK **/
+.divcover {
+  color: #FAFAFA;
+  position: relative;
+  text-shadow: 1px 1px 2px #000;
+  background-color: #cccccc;
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: cover;
+  height: 0;
+  padding-top: 41%; 
+}
+.divcover.divcover_overlay:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  opacity: .5;
+  z-index: 1;
+  background-color: inherit; 
+}
+.divcover.divcover_overlay.dim-0:before {
+  opacity: 0; 
+}
+.divcover.divcover_overlay.dim-10:before {
+  opacity: .1; 
+}
+.divcover.divcover_overlay.dim-20:before {
+  opacity: .2; 
+}
+.divcover.divcover_overlay.dim-30:before {
+  opacity: .3; 
+}
+.divcover.divcover_overlay.dim-40:before {
+  opacity: .4; 
+}
+.divcover.divcover_overlay.dim-50:before {
+  opacity: .5; 
+}
+.divcover.divcover_overlay.dim-60:before {
+  opacity: .6; 
+}
+.divcover.divcover_overlay.dim-70:before {
+  opacity: .7; 
+}
+.divcover.divcover_overlay.dim-80:before {
+  opacity: .8; 
+}
+.divcover.divcover_overlay.dim-90:before {
+  opacity: .9; 
+}
+.divcover.divcover_overlay.dim-100:before {
+  opacity: 1; 
+}
+.divcover.divcover_overlay.overlay_color_almost-black {
+  background-color: #131516; 
+}
+.divcover.divcover_overlay.overlay_color_black {
+  background-color: #000000; 
+}
+.divcover.divcover_overlay.overlay_color_brownish-red {
+  background-color: #9A3324; 
+}
+.divcover.divcover_overlay.overlay_color_charcoal-grey {
+  background-color: #4a4a4a; 
+}
+.divcover.divcover_overlay.overlay_color_claret {
+  background-color: #7A121C; 
+}
+.divcover.divcover_overlay.overlay_color_dark-blue-grey {
+  background-color: #031B31; 
+}
+.divcover.divcover_overlay.overlay_color_pale-grey {
+  background-color: #fafafa; 
+}
+.divcover.divcover_overlay.overlay_color_rusty-red {
+  background-color: #D86018; 
+}
+.divcover.divcover_overlay.overlay_color_topaz {
+  background-color: #00B2A9; 
+}
+.divcover.divcover_overlay.overlay_color_um-blue {
+  background-color: #00274C; 
+}
+.divcover.divcover_overlay.overlay_color_um-yellow {
+  background-color: #ffcb05; 
+}
+.divcover.divcover_overlay.overlay_color_white {
+  background-color: #ffffff; 
+}
+.divcover.divcover_overlay.overlay_color_windows-blue {
+  background-color: #407EC9; 
+}
+a.divcover_url, div.divcover_url {
+  display: -ms-flexbox;
+  display: flex;
+  position: absolute;
+  -ms-flex-align: stretch;
+  align-items: stretch;
+  height: 100%;
+  top: 0;
+  width: 100%;
+  z-index: 2; 
+}
+a.divcover_url {
+  text-decoration: none; 
+}
+.divcover_wrapper {
+  text-align: left;
+  padding: 3% 8%;
+  width: 100%; 
+}
+.divcover.is-style-divcover-center-bottom .divcover_wrapper {
+  text-align: center; 
+}
+.divcover.is-style-divcover-center-top .divcover_wrapper {
+  text-align: center; 
+}
+.divcover.is-style-divcover-center-middle .divcover_wrapper {
+  text-align: center; 
+}
+.divcover.is-style-divcover-left-bottom .divcover_wrapper {
+  text-align: left; 
+}
+.divcover.is-style-divcover-left-top .divcover_wrapper {
+  text-align: left; 
+}
+.divcover.is-style-divcover-left-middle .divcover_wrapper {
+  text-align: left; 
+}
+.divcover.is-style-divcover-right-bottom .divcover_wrapper {
+  text-align: right; 
+}
+.divcover.is-style-divcover-right-top .divcover_wrapper {
+  text-align: right; 
+}
+.divcover.is-style-divcover-right-middle .divcover_wrapper {
+  text-align: right; 
+}
+.divcover + h2 {
+  margin-top: 1em; 
+}
+.divcover .container {
+  display: -ms-flexbox;
+  display: flex;
+  width: 100%;
+  -ms-flex-pack: start;
+  justify-content: flex-start;
+  -ms-flex-align: end;
+  align-items: flex-end; 
+}
+.divcover.is-style-divcover-center-bottom .container {
+  -ms-flex-pack: center;
+  justify-content: center;
+  -ms-flex-align: end;
+  align-items: flex-end;
+  margin-bottom: 3em; 
+}
+.divcover.is-style-divcover-center-top .container {
+  -ms-flex-pack: center;
+  justify-content: center;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  margin-top: 3em; 
+}
+.divcover.is-style-divcover-center-middle .container {
+  -ms-flex-pack: center;
+  justify-content: center;
+  -ms-flex-align: center;
+  align-items: center;
+  margin-top: 1.5em;
+  margin-bottom: 1.5em; 
+}
+.divcover.is-style-divcover-left-bottom .container {
+  -ms-flex-pack: start;
+  justify-content: flex-start;
+  -ms-flex-align: end;
+  align-items: flex-end;
+  margin-bottom: 3em; 
+}
+.divcover.is-style-divcover-left-top .container {
+  -ms-flex-pack: start;
+  justify-content: flex-start;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  margin-top: 3em; 
+}
+.divcover.is-style-divcover-left-middle .container {
+  -ms-flex-pack: start;
+  justify-content: flex-start;
+  -ms-flex-align: center;
+  align-items: center;
+  margin-top: 1.5em;
+  margin-bottom: 1.5em; 
+}
+.divcover.is-style-divcover-right-bottom .container {
+  -ms-flex-pack: end;
+  justify-content: flex-end;
+  -ms-flex-align: end;
+  align-items: flex-end;
+  margin-bottom: 3em; 
+}
+.divcover.is-style-divcover-right-top .container {
+  -ms-flex-pack: end;
+  justify-content: flex-end;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  margin-top: 3em; 
+}
+.divcover.is-style-divcover-right-middle .container {
+  -ms-flex-pack: end;
+  justify-content: flex-end;
+  -ms-flex-align: center;
+  align-items: center;
+  margin-top: 1.5em;
+  margin-bottom: 1.5em; 
+}
+#eecs-main h1.divcover_quote {
+  font-size: 2.5rem;
+  margin-bottom: 1rem !important;
+  font-family: "IBM Plex Sans Condensed", Arial, Verdana, sans-serif;
+  font-weight: var(--eecs-medium);
+  color: #FAFAFA;
+  width: 100%;
+  line-height: 1.2 !important; 
+}
+.divcover_cite {
+  font-size: 1.25rem;
+  font-family: "IBM Plex Sans", Arial, Verdana, sans-serif;
+  color: #FAFAFA;
+  width: 100%; 
+}
+.divcover.text_color_almost-black h1.divcover_quote,
+.divcover.text_color_almost-black p.divcover_quote,
+.divcover.text_color_almost-black .divcover_cite {
+  color: #131516 !important;
+  text-shadow: 1px 1px 2px #999; 
+}
+.divcover.text_color_black h1.divcover_quote,
+.divcover.text_color_black p.divcover_quote,
+.divcover.text_color_black .divcover_cite {
+  color: #000000 !important;
+  text-shadow: 1px 1px 2px #999; 
+}
+.divcover.text_color_brownish-red h1.divcover_quote,
+.divcover.text_color_brownish-red p.divcover_quote,
+.divcover.text_color_brownish-red .divcover_cite {
+  color: #9A3324 !important;
+  text-shadow: 1px 1px 2px #000; 
+}
+.divcover.text_color_charcoal-grey h1.divcover_quote,
+.divcover.text_color_charcoal-grey p.divcover_quote,
+.divcover.text_color_charcoal-grey .divcover_cite {
+  color: #4a4a4a !important;
+  text-shadow: 1px 1px 2px #000; 
+}
+.divcover.text_color_claret h1.divcover_quote,
+.divcover.text_color_claret p.divcover_quote,
+.divcover.text_color_claret .divcover_cite {
+  color: #7A121C !important;
+  text-shadow: 1px 1px 2px #999; 
+}
+.divcover.text_color_dark-blue-grey h1.divcover_quote,
+.divcover.text_color_dark-blue-grey p.divcover_quote,
+.divcover.text_color_dark-blue-grey .divcover_cite {
+  color: #031B31 !important;
+  text-shadow: 1px 1px 2px #999; 
+}
+.divcover.text_color_pale-grey h1.divcover_quote,
+.divcover.text_color_pale-grey p.divcover_quote,
+.divcover.text_color_pale-grey .divcover_cite {
+  color: #fafafa !important;
+  text-shadow: 1px 1px 2px #000; 
+}
+.divcover.text_color_rusty-red h1.divcover_quote,
+.divcover.text_color_rusty-red p.divcover_quote,
+.divcover.text_color_rusty-red .divcover_cite {
+  color: #D86018 !important;
+  text-shadow: 1px 1px 2px #000; 
+}
+.divcover.text_color_topaz h1.divcover_quote,
+.divcover.text_color_topaz p.divcover_quote,
+.divcover.text_color_topaz .divcover_cite {
+  color: #00B2A9 !important;
+  text-shadow: 1px 1px 2px #000; 
+}
+.divcover.text_color_um-blue h1.divcover_quote,
+.divcover.text_color_um-blue p.divcover_quote,
+.divcover.text_color_um-blue .divcover_cite {
+  color: #00274C !important;
+  text-shadow: 1px 1px 2px #999; 
+}
+.divcover.text_color_um-yellow h1.divcover_quote,
+.divcover.text_color_um-yellow p.divcover_quote,
+.divcover.text_color_um-yellow .divcover_cite {
+  color: #ffcb05 !important;
+  text-shadow: 1px 1px 2px #000; 
+}
+.divcover.text_color_white h1.divcover_quote,
+.divcover.text_color_white p.divcover_quote,
+.divcover.text_color_white .divcover_cite {
+  color: #ffffff !important;
+  text-shadow: 1px 1px 2px #999; 
+}
+.divcover.text_color_windows-blue h1.divcover_quote,
+.divcover.text_color_windows-blue p.divcover_quote,
+.divcover.text_color_windows-blue .divcover_cite {
+  color: #407EC9 !important;
+  text-shadow: 1px 1px 2px #000; 
+}
+.divcover_cite:after {
+  display: block;
+  background-color: #ffcb05;
+  height: 3px;
+  width: 40%;
+  content: '';
+  margin-top: 20px;
+  position: absolute; 
+}
+.divcover.border_color_almost-black .divcover_cite:after {
+  background-color: #131516; 
+}
+.divcover.border_color_black .divcover_cite:after {
+  background-color: #000000; 
+}
+.divcover.border_color_brownish-red .divcover_cite:after {
+  background-color: #9A3324; 
+}
+.divcover.border_color_charcoal-grey .divcover_cite:after {
+  background-color: #4a4a4a; 
+}
+.divcover.border_color_claret .divcover_cite:after {
+  background-color: #7A121C; 
+}
+.divcover.border_color_dark-blue-grey .divcover_cite:after {
+  background-color: #031B31; 
+}
+.divcover.border_color_pale-grey .divcover_cite:after {
+  background-color: #fafafa; 
+}
+.divcover.border_color_rusty-red .divcover_cite:after {
+  background-color: #D86018; 
+}
+.divcover.border_color_topaz .divcover_cite:after {
+  background-color: #00B2A9; 
+}
+.divcover.border_color_um-blue .divcover_cite:after {
+  background-color: #00274C; 
+}
+.divcover.border_color_um-yellow .divcover_cite:after {
+  background-color: #ffcb05; 
+}
+.divcover.border_color_white .divcover_cite:after {
+  background-color: #ffffff; 
+}
+.divcover.border_color_windows-blue .divcover_cite:after {
+  background-color: #407EC9; 
+}
+.divcover.is-style-divcover-center-bottom .divcover_cite:after,
+.divcover.is-style-divcover-center-top .divcover_cite:after,
+.divcover.is-style-divcover-center-middle .divcover_cite:after {
+  left: 30%; 
+}
+.divcover.is-style-divcover-right-bottom .divcover_cite:after,
+.divcover.is-style-divcover-right-top .divcover_cite:after,
+.divcover.is-style-divcover-right-middle .divcover_cite:after {
+  right: 8%; 
+}
+
+/* RESPONSIVE */
+@media all and (max-width: 980px) {
+  .divcover_wrapper {
+    padding: 1.5%; 
+  }
+  #eecs-main h1.divcover_quote {
+    margin-bottom: 0 !important; 
+  }
+  p.divcover_cite {
+    margin-top: 0;
+    margin-bottom: 20px; 
+  }
+  .divcover.is-style-divcover-center-bottom .container {
+    margin-bottom: 1.5em; 
+  }
+  .divcover.is-style-divcover-center-top .container {
+    margin-top: 1.5em; 
+  }
+  .divcover.is-style-divcover-center-middle .container {
+    margin-top: 1.5em;
+    margin-bottom: 1.5em; 
+  }
+  .divcover.is-style-divcover-left-bottom .container {
+    margin-bottom: 1.5em; 
+  }
+  .divcover.is-style-divcover-left-top .container {
+    margin-top: 1.5em; 
+  }
+  .divcover.is-style-divcover-left-middle .container {
+    margin-top: 1.5em;
+    margin-bottom: 1.5em; 
+  }
+  .divcover.is-style-divcover-right-bottom .container {
+    margin-bottom: 1.5em; 
+  }
+  .divcover.is-style-divcover-right-top .container {
+    margin-top: 1.5em; 
+  }
+  .divcover.is-style-divcover-right-middle .container {
+    margin-top: 1.5em;
+    margin-bottom: 1.5em; 
+  } 
+}
+@media all and (max-width: 767px) {
+  .divcover_wrapper {
+    padding: 1.5%; 
+  }
+  #eecs-main h1.divcover_quote {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem !important;
+    line-height: 1.1 !important; 
+  }
+  .divcover_cite {
+    font-size: 1rem;
+    line-height: 1.1 !important; 
+  }
+  .divcover_cite:after {
+    display: block;
+    margin-top: 10px;
+    width: 70%; 
+  }
+  .divcover.is-style-divcover-center-bottom .container {
+    margin-bottom: 0.5em; 
+  }
+  .divcover.is-style-divcover-center-top .container {
+    margin-top: 0.5em; 
+  }
+  .divcover.is-style-divcover-center-middle .container {
+    margin-top: 0.5em;
+    margin-bottom: 0.5em; 
+  }
+  .divcover.is-style-divcover-left-bottom .container {
+    margin-bottom: 0.5em; 
+  }
+  .divcover.is-style-divcover-left-top .container {
+    margin-top: 0.5em; 
+  }
+  .divcover.is-style-divcover-left-middle .container {
+    margin-top: 0.5em;
+    margin-bottom: 0.5em; 
+  }
+  .divcover.is-style-divcover-right-bottom .container {
+    margin-bottom: 0.5em; 
+  }
+  .divcover.is-style-divcover-right-top .container {
+    margin-top: 0.5em; 
+  }
+  .divcover.is-style-divcover-right-middle .container {
+    margin-top: 0.5em;
+    margin-bottom: 0.5em; 
+  } 
+}
+/**
+ * #.# Common SCSS
+ *
+ * Can include things like variables and mixins
+ * that are used across the project.
+*/
+
+.efl-speaker,
+.efl-speaker-aff {
+  display: block; 
+}
+
+/**
+ * #.# Common SCSS
+ *
+ * Can include things like variables and mixins
+ * that are used across the project.
+*/
+/** JOB MARKET **/
+.jm_wrapper {
+  width: 100%;
+  margin: 1em 0;
+  overflow-wrap: break-word; 
+}
+
+/* grid layout */
+.jm_grid {
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -ms-flex-pack: space-evenly;
+  justify-content: space-evenly; 
+}
+.jm_grid .jm_item {
+  padding-bottom: 1em; 
+}
+.jm_cols_2 .jm_item {
+  width: 46%; 
+}
+.jm_cols_3 .jm_item {
+  width: 30%; 
+}
+.jm_cols_4 .jm_item {
+  width: 22%; 
+}
+.jm_grid .jm_portrait {
+  margin-bottom: 1em; 
+}
+
+/* list layout */
+.jm_list {
+  display: block; 
+}
+.jm_list .jm_item {
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  margin-bottom: 2em; 
+}
+.jm_list .jm_portrait {
+  width: 38%; 
+}
+.jm_list .jm_data {
+  width: 58%; 
+}
+
+/* both layouts */
+.jm_name, .jm_type, .jm_email, .jm_url, .jm_area, .jm_dissert, .jm_employ, .jm_other, .jm_more, .jm_advisors, .jm_end_date {
+  display: block;
+  line-height: 1.5; 
+}
+.jm_body_font_18 .jm_item {
+  font-size: 18px; 
+}
+.jm_body_font_16 .jm_item {
+  font-size: 16px; 
+}
+.jm_body_font_14 .jm_item {
+  font-size: 14px;
+  line-height: 1.5; 
+}
+.jm_name_font_24 .jm_name {
+  font-weight: bold;
+  font-size: 24px;
+  line-height: 1.5; 
+}
+.jm_name_font_22 .jm_name {
+  font-weight: bold;
+  font-size: 22px;
+  line-height: 1.5; 
+}
+.jm_name_font_20 .jm_name {
+  font-weight: bold;
+  font-size: 20px;
+  line-height: 1.5; 
+}
+.jm_name_font_18 .jm_name {
+  font-weight: bold;
+  font-size: 18px;
+  line-height: 1.5; 
+}
+
+/* RESPONSIVE */
+@media all and (max-width: 980px) {
+  .jm_cols_3 .jm_item,
+  .jm_cols_4 .jm_item {
+    width: 46%; 
+  } 
+}
+@media all and (max-width: 767px) {
+  .jm_cols_2 .jm_item,
+  .jm_cols_3 .jm_item,
+  .jm_cols_4 .jm_item {
+    width: 96%; 
+  } 
+}
+/**
+ * #.# Common SCSS
+ *
+ * Can include things like variables and mixins
+ * that are used across the project.
+*/
+/**
+ * #.# Styles
+ *
+ * CSS for both Frontend+Backend.
+ */
+.eecs-image-text1 {
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  margin-bottom: 1em; 
+}
+.eecs-image-text1 .eIT1-image {
+  width: 33% !important; 
+}
+figure.eIT1-image {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important; 
+}
+.eecs-image-text1 .eIT1-text {
+  width: 66% !important; 
+}
+.eIT1-text .wp-block-group__inner-container {
+  display: -ms-flexbox;
+  display: flex;
+  width: 100%;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  -ms-flex-line-pack: start;
+  align-content: flex-start; 
+}
+.eIT1-text p {
+  width: 100%;
+  margin: 0 0 1em 0; 
+}
+
+@media all and (max-width: 767px) {
+  .eecs-image-text1 {
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap; 
+  }
+  .eecs-image-text1 .eIT1-image {
+    width: 98% !important; 
+  }
+  .eecs-image-text1 .eIT1-text {
+    width: 98% !important; 
+  } 
+}

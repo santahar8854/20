@@ -1,0 +1,77 @@
+jQuery('.cbd_eecs_news_dots').hover(
+    function() {
+        jQuery(this).hide();
+        jQuery(this).next('.cbd_eecs_news_more').show();
+    }
+);
+// add space before > if used in links in 5 card block
+jQuery(".dl5c_card_content a").each(function() {
+    var oldLink = jQuery(this).text();
+    if (oldLink.search('<') == -1) {
+        var newLink = oldLink.replace(' >', '&nbsp;>');
+        jQuery(this).html(newLink);
+    }
+});
+
+// functions for News Home Video Block
+jQuery(".nhv_buttons h2").click(function() {
+    if (jQuery(this).hasClass("on")) {
+    } else if (jQuery(this).hasClass("nhv1_title")) {
+        var iClicked = 1;
+    } else if (jQuery(this).hasClass("nhv2_title")) {
+        var iClicked = 2;
+    } else {
+        var iClicked = 3;
+    }
+    for (i = 1; i < 4; i++) {
+        var f = i - 1; // this we can maybe use as an index for figures (videos)
+        if (i !== iClicked) {
+            jQuery(".nhv" + i + "_title").addClass("off");
+            jQuery(".nhv" + i + "_title").removeClass("on");
+            jQuery(".nhv_videos figure").eq(f).hide();
+        } else {
+            jQuery(".nhv" + i + "_title").addClass("on");
+            jQuery(".nhv" + i + "_title").removeClass("off");
+            jQuery(".nhv_videos figure").eq(f).show();
+        }
+    }
+});
+// show alpha lists on letter click
+jQuery(".people_letter").click(function() {
+    jQuery(".people_letter_list").hide();
+    jQuery(".people_letter").removeClass("letter_on");
+    jQuery(this).addClass("letter_on");
+    var pClass = jQuery(this).attr('data-letter-class');
+    jQuery("#" + pClass).show();
+});
+
+// atype should be sort type: award, winner, entity, year
+var awardSorting = function(atype) {
+    // loop through award wrappers and add/remove hide class as necessary
+    jQuery(".award-wrapper").each(function() {
+        if (jQuery(this).hasClass(atype)) {
+            jQuery(this).removeClass('award_sort_hide');
+        } else {
+            jQuery(this).addClass('award_sort_hide');            
+        }
+    });
+    // loop through mobile nav and bold/unbold as necessary
+    var actSpan = "msort_" + atype;
+    jQuery(".mobile_sort span").each(function() {
+        if (jQuery(this).hasClass(actSpan)) {
+            jQuery(this).addClass('msort_active');
+        } else {
+            jQuery(this).removeClass('msort_active');            
+        }
+    });
+};
+
+jQuery(".sort_award").click(function() { awardSorting('award'); });
+jQuery(".sort_entity").click(function() { awardSorting('entity'); });
+jQuery(".sort_year").click(function() { awardSorting('year'); });
+jQuery(".sort_winner").click(function() { awardSorting('winner'); });
+jQuery(".msort_award").click(function() { awardSorting('award'); });
+jQuery(".msort_entity").click(function() { awardSorting('entity'); });
+jQuery(".msort_year").click(function() { awardSorting('year'); });
+jQuery(".msort_winner").click(function() { awardSorting('winner'); });
+

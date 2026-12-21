@@ -1,0 +1,205 @@
+"use strict";
+
+var body = document.getElementById("body");
+var mainMenu = document.getElementById("main-menu");
+var mobileMenu = document.getElementById("mobile-menu-nav");
+var hamburger = document.getElementById("hamburger-icon");
+var fadeScreen = document.getElementById("fade-screen");
+var menuItems = document.querySelectorAll(".has-children");
+var searchButton = document.getElementById("search-button");
+var searchButtonText = document.getElementById("search-button-text");
+var desktopSearch = document.getElementById("desktop-search-form");
+var desktopSearchGoogle = document.getElementById("google-top-search");
+var viewportDisplays = document.querySelectorAll(".viewport-display");
+var searchSVG = document.getElementById("eecs-search-svg");
+var closeSVG = document.getElementById("eecs-close-svg");
+
+/************************************************/
+/****************** MOBILE MENU *****************/
+/************************************************/
+// Event listeners for hamburger opening / closing mobile menu
+// Confirmed 7/17/2024
+/* mobile menu 22 */
+jQuery(document).ready(function(){
+    jQuery("#hamburger-icon").click(function() {
+        jQuery("#fade-screen").addClass("active");
+        jQuery("#mobile-menu-nav").addClass("mobile-menu-nav-slide-out");
+    });
+    // close mobile menu any spot outside of menu is clicked
+    jQuery(document).click(function(e) {
+        if (e.target.id == "fade-screen") {
+            jQuery("#fade-screen").removeClass("active");
+            jQuery("#mobile-menu-nav").removeClass("mobile-menu-nav-slide-out");
+        }
+    });
+});
+// Close mobile menu on Esc key press
+// Confirmed 7/17/2024
+if (hamburger || mobile-menu-nav) {
+    // Handle escape press
+    document.addEventListener("keyup", function (event) {
+        jQuery("#fade-screen").removeClass("active");
+        jQuery("#mobile-menu-nav").removeClass("mobile-menu-nav-slide-out");
+    });
+}
+// menu goes white on resize - trying to fix - tmg
+// Confirmed 7/17/2024
+jQuery(window).resize(function() {
+    var wwidth = jQuery( window ).width();
+    if (wwidth > 980) {
+        jQuery('#body').removeClass("menu-open");
+        jQuery('#fade-screen').removeClass("active");
+        jQuery("#mobile-menu-nav").removeClass("mobile-menu-nav-slide-out");
+    }
+});
+
+
+
+
+var handleIntersect = function handleIntersect(entries, observer) {
+    entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+    });
+};
+
+// Handle scrolling effects.
+if (viewportDisplays.length) {
+    var options = { threshold: 0.5 };
+    var observer = new IntersectionObserver(handleIntersect, options);
+
+    viewportDisplays.forEach(function (element) {
+        observer.observe(element);
+    });
+}
+
+
+// added to allow arrow to trigger drop down, while text opens page
+jQuery(window).on("load",function(){
+    var mob_eecs = jQuery('meta[name=mobile_links]').attr('eecs');
+    var mob_cse = jQuery('meta[name=mobile_links]').attr('cse');
+    var mob_ece = jQuery('meta[name=mobile_links]').attr('ece');
+    // add arrow buttons to mobile menu
+    jQuery("li.has-children > a.main-menu-link").each(function() {
+        var theLink = jQuery(this).text();
+        jQuery(this).after('<button class="arrow-button" aria-label="Open ' + theLink + ' section sub menu"></button>');
+    });
+    // open submenu when arrow is clicked (mobile only)
+    jQuery(".arrow-button").click(function() {
+        jQuery(this).parent().toggleClass('open');
+    });
+    // get utility-nav for Divison (CoE-style) header to prepent to mobile menu
+    if (jQuery("#header_coe_utility_menu_mobile").length > 0) {
+        var ut_menu = jQuery("#header_coe_utility_menu_mobile").html();
+        jQuery("ul#mobile-menu-22").append(ut_menu);
+    }
+    // add deptartment menu to mobile menu -- if requested
+    var append_text = "";
+    if (mob_eecs == "on") {
+        append_text = append_text + "<li class='dept-menu main-menu-item eecs-dept-menu'><a href='" + eecs_home_url + "' class='main-menu-link abc'>Electrical Engineering &amp; Computer Science</a></li>";
+    }
+    if (mob_cse == "on") {
+        append_text = append_text + "<li class='dept-menu main-menu-item cse-dept-menu'><a href='" + cse_home_url + "' class='main-menu-link abc'>Computer Science &amp; Engineering</a></li>";        
+    }
+    if (mob_ece == "on") {
+        append_text = append_text + "<li class='dept-menu main-menu-item ece-dept-menu'><a href='" + ece_home_url + "' class='main-menu-link abc'>Electrical &amp; Computer Engineering</a></li>";
+    }
+    jQuery("ul#main-menu").append(append_text); // remove this when mobile_menu_22 is working
+    jQuery("ul#mobile-menu-22").append(append_text);
+
+
+    // change mobile search placeholder text
+    jQuery("#google-top-search-mobile").find("input[name=search]").attr('placeholder','Search');
+    // EECS search box
+    jQuery("#google-top-search").find("input[name=search]").attr('placeholder','Search');
+
+    // change div header coe style search placeholder text
+    jQuery("#google-top-search-coe").find("input[name=search]").attr('placeholder','Search');
+
+    // triggers google search submission when button (see below) is clicked
+    var eecsTriggerSearch = (e) => {
+        e.preventDefault()
+        e.stopPropagation()
+        const input = this.refs.SearchInput;
+        input.focus();
+        google.maps.event.trigger(input, 'keydown', { keyCode: 13 })
+    }
+    // Google search box does not include a button; we want a button; so we add one and use the function above to process the submit
+    jQuery("#google-top-search-mobile #gs_tti51").append("<button class='eecs-google-search-submit' onClick=(this.eecsTriggerSearch); />");
+});
+
+// Handle desktop search. -- old method
+if (desktopSearch) {
+    searchButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        desktopSearch.classList.toggle("visible");
+        searchButtonText.classList.toggle("now-you-dont");
+        searchSVG.classList.toggle("now-you-dont");
+        closeSVG.classList.toggle("now-you-see-me");
+        closeSVG.classList.toggle("now-you-dont");
+        if (desktopSearch.classList.contains("visible")) {
+            desktopSearch.querySelector("input").focus();
+        }
+    });
+    // close search when click outside box -- old version
+    jQuery(document).click(function(e) {
+        var desktop = jQuery('#desktop-search-form');
+        var search = jQuery('#eecs-search-svg');
+        var close = jQuery('#eecs-close-svg');
+        var buttontext = jQuery('#search-button-text');
+        if(e.target.className !== "desktop-search-form" && e.target.className !== "search" && e.target.className !== "now-you-dont" && e.target.className !== "search-text" && e.target.className !== "now-you-see-me" && e.target.className !== "now-you-dont" && e.target.className !== "desktop-search-input") {
+            if (desktop.hasClass("visible")) {
+                desktop.removeClass("visible");
+                search.removeClass("now-you-dont");
+                search.addClass("now-you-see-me");
+                buttontext.removeClass("now-you-dont");
+                buttontext.addClass("now-you-see-me");
+                close.addClass("now-you-dont");
+                close.removeClass("now-you-see-me");
+            }
+        }
+    });
+} else if (desktopSearchGoogle) {
+    // open/close search form (see i-love-eecs version of this for Google Search stuff)
+    // Confirmed 7/17/2024
+    jQuery("#search-button").click(function(e) {
+        console.log("c l i c k");
+        e.preventDefault();
+        e.stopPropagation();
+        jQuery("#google-top-search").toggleClass("visible");
+        jQuery("#search-button-text").toggleClass("now-you-dont");
+        jQuery("#eecs-search-svg").toggleClass("now-you-dont");
+        jQuery("#eecs-search-svg").toggleClass("now-you-see-me");
+        jQuery("#eecs-close-svg").toggleClass("now-you-see-me");
+        jQuery("#eecs-close-svg").toggleClass("now-you-dont");
+        if (jQuery("#google-top-search").hasClass("visible")) {
+            jQuery("#google-top-search").focus();
+        }
+    });
+    // close search when click outside box
+    jQuery(document).click(function(e) {
+        if (jQuery("#google-top-search").css("display") != "none") {
+            // if the click was in the search box, don't close it
+            if (e.target.name == "search") {
+                return;
+            }
+            var item = e.target.id;
+            if (item != "eecs-search-svg" && item != "eecs-close-svg" && item != "gsc-i-id1" && e.target.className != "gsc-results-wrapper-overlay gsc-results-wrapper-visible" && item != "search-button" && e.target.ClassName != "search" && e.target.ClassName != "search-text" && item != "search-button-text") {
+                jQuery("#google-top-search").hide();
+                jQuery("#eecs-search-svg").show();
+                jQuery("#eecs-close-svg").hide();
+            }
+        }
+    });
+}
+
+/*
+var searchButton = document.getElementById("search-button");
+var searchButtonText = document.getElementById("search-button-text");
+var desktopSearch = document.getElementById("desktop-search-form");
+var viewportDisplays = document.querySelectorAll(".viewport-display");
+var searchSVG = document.getElementById("eecs-search-svg");
+var closeSVG = document.getElementById("eecs-close-svg");
+*/

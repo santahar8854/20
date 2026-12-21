@@ -1,0 +1,225 @@
+/**
+ * What to do when an item enters the screen
+ * If it is in the screen, isIntersecting will be true.
+ * Add a class when it is.
+ */
+const cseIntersectionCallback = (entries) => {
+    for (const entry of entries) { // Loop over all elements that either enter or exit the view.
+        if (entry.isIntersecting) { // This is true when the element is in view.
+            console.log("Is intersecting...");
+            entry.target.classList.add('cse-go'); // Add a class.
+        }
+    }
+  }
+  
+  /**
+   * Create a observer and use the instersectionCallback as 
+   * the instructions for what to do when an element enters
+   * or leaves the view
+   */
+  const cseObserver = new IntersectionObserver(cseIntersectionCallback);
+  
+  /**
+   * Get all .item elements and loop over them.
+   * Observe each individual item.
+   */
+  const items = document.querySelectorAll('.cse-ani');
+  console.log(items);
+  for (const item of items) {
+    cseObserver.observe(item);
+  }
+
+jQuery(document).ready(function(){
+
+    /*****************************************/
+    /** HERO SLIDER BLOCK                    */
+    /*****************************************/
+    // Run if we have slides; single image is dealt with differently
+    if (jQuery(".cse-arb-hero-slide").length > 2) {
+        var slides = jQuery('.cse-arb-hero-slide');
+        var current_slide = 0;
+        var old_slide = 0;
+        var hero_speed = 6000;
+        var last_slide = slides.length - 1; // get the last slide's index
+
+        var cseMoveHero = function() {
+            // change the current slide's z-index
+            slides.eq(current_slide).css("z-index", 2);
+            // subtract one from the current slide to get the slide we need to reset
+            // we are about to add 1 to the current slide, so by the time were are done
+            // old slide will be 2 steps back, not 1
+            old_slide = current_slide - 1; // subtract two from the current slide to get the slide we need to reset
+            if (old_slide == -1) {
+                old_slide = last_slide; // if old slide = -1, the reset slide is the last slide
+            }
+            // get the new current slide ID
+            current_slide = (current_slide + 1) % slides.length;
+            // add our hero-slide class to the new slide & change the z-index
+            slides.eq(current_slide).css("z-index", 3);
+            slides.eq(current_slide).addClass("hero-slide");
+            slides.eq(current_slide).removeClass("hero-unslide");
+            // remove the hero-slide class from the reset slide & change the z-index
+            slides.eq(old_slide).css("z-index", 0);
+            slides.eq(old_slide).removeClass("hero-slide");
+            slides.eq(old_slide).addClass("hero-unslide");
+        }
+
+        // Initial display
+        slides.eq(current_slide).addClass('hero-slide');
+        // Start the slide show
+        setInterval(cseMoveHero, hero_speed); // Change interval as needed
+    }
+
+    /*****************************************/
+    /** LETTER BLOCK                         */
+    /*****************************************/
+    if (jQuery(".cse-arb-letter-block").length > 0) {
+
+        // Get the position of the bottom of the "letter" and the top of the "signature"
+        // if they are too close or overlapping, fix it
+        // get the bottom coord of the photo, if the signature box is below the photo entirely, make it full width
+        var letterBlockFormat = function() {
+            // we don't need to do any of this for screens narrower than 981
+            var wwidth = jQuery( window ).width();
+            if (wwidth > 980) {
+                var letter = jQuery('.cse-arb-letter'); // content portion of letter div
+                var portrait = jQuery('.cse-arb-portrait'); // photo portion of letter div
+                var lbottom = letter.offset().top + letter.outerHeight(true); // bottom coord of letter div
+                var pbottom = portrait.offset().top + portrait.outerHeight(true); // bottom coord of portrait div
+                var sign = jQuery('.cse-arb-sign-box');
+                var signt = sign.position().top;
+                var min_diff = 30;
+                var curr_diff = parseInt(signt) - parseInt(lbottom);
+                var photo_diff = parseInt(signt) - parseInt(pbottom);
+                // adjust signature box margin if necessary
+                if (curr_diff < min_diff) {
+                    var new_marg = curr_diff + 20;
+                    jQuery(sign).css("margin-top", new_marg + "px");
+                } else if (curr_diff > 56) {
+                    jQuery(sign).css("margin-top", "-56px");
+                }
+                // adjust signature box width if necessary
+                if (photo_diff > 20) {
+                    jQuery(sign).addClass("full");
+                } else {
+                    jQuery(sign).removeClass("full");
+                }
+            }
+        }
+        // run the letter block format function as soon as the page loads
+        letterBlockFormat();
+        // run the letter block format function whenever the browser width changes
+        jQuery(window).resize(function() {
+            letterBlockFormat();
+        });
+
+    }
+
+    /*****************************************/
+    /** STORY VIDEO                          */
+    /*****************************************/
+
+    // if at least one video is present, set the correct height
+    if (jQuery(".cse-arb-story-video-wrapper").length > 0) {
+
+        var cseVideoResize = function() {
+            jQuery(".cse-arb-story-video-wrapper").each(function() {
+                var cse_vid_cont = jQuery(this);                    // video container
+                var cse_vid = jQuery(this).find("iframe");          // video iframe
+                var cse_vid_cont_w = cse_vid_cont.width();            // video container width
+                if (cse_vid_cont_w > 965) { cse_vid_cont_w = 965; }     // our max width is 965
+                var cse_vid_w = parseInt(cse_vid.attr("width"));     // iframe width
+                var cse_vid_h = parseInt(cse_vid.attr("height"));    // iframe height
+                // iframe width is set to 100% in stylesheet, so we just need to adjust the height
+                if (cse_vid_w == cse_vid_h) {
+                    // if the video is square, make the height the width of the container
+                    jQuery(cse_vid).height() = cse_vid_cont;
+                } else if (cse_vid_w > cse_vid_h) {
+                    // if the video is wide, get the ratio
+                    var cse_vid_r = cse_vid_h / cse_vid_w;
+                    console.log("Cont: " + cse_vid_cont_w);
+                    console.log("Width: " + cse_vid_w);
+                    console.log("Height: " + cse_vid_h);
+                    console.log("Ratio: " + cse_vid_r);
+                    console.log("New Height: " + (cse_vid_cont_w * cse_vid_r));
+                    jQuery(cse_vid).css("height", (cse_vid_cont_w * cse_vid_r) + "px");
+                } else if (cse_vid_w < cse_vid_h) {
+                    // if the video is tall, get the ratio
+                    var cse_vid_r = cse_vid_w / cse_vid_h;
+                    jQuery(cse_vid).css("height", (cse_vid_cont_w * cse_vid_r) + "px");
+                }
+                jQuery(this).css("height", (cse_vid_cont_w * cse_vid_r) + "px");
+            });
+        }
+
+        // Run the video resize function as soon as the page loads
+        cseVideoResize();
+        // Run the video resize function when the page is resized
+        jQuery(window).resize(function() {
+            cseVideoResize();
+        });
+
+    };
+
+    /*****************************************/
+    /** STATS GRID BLOCK                     */
+    /*****************************************/
+
+    // if at least one stats grid is present, loop through cells and make border adjustments
+    // we don't have to account for the left border on a stats box following a stats box; that one css can handle
+    if (jQuery(".cse-arb-sg-wrapper").length > 0) {
+
+        var cseStatGridBorders = function() {
+            var sg_data = [];
+            var sg_row_count = 0;
+            var sg_type = "";
+            jQuery(".cse-arb-stats-row").each(function() {
+                var sg_row = jQuery(this); // var for the block instance
+                // get column count for each row
+                if (jQuery(sg_row).hasClass("cse-arb-stats-row-3")) {
+                    var sg_cols = 3;
+                } else {
+                    var sg_cols = 2;
+                }
+                var sg_types = []; // make array of all columns in this row
+                // loop through columns and get data types
+                jQuery(sg_row).children().each(function(index, value) {
+                    if (jQuery(this).hasClass("cse-arb-sg-centered-text")) {
+                        sg_type = "text";
+                    } else if (jQuery(this).hasClass("cse-arb-sg-image")) {
+                        sg_type = "img";
+                    } else if (jQuery(this).hasClass("cse-arb-sg-statistic")) {
+                        sg_type = "stat";
+                    }
+                    sg_types.push(sg_type);
+                    // if the row count is great than zero, check the row above for matching types
+                    if (sg_row_count > 0) {
+                        var sg_prev_row = sg_row_count - 1;
+                        // this takes care of stats cells directrly below other stats cells
+                        if (sg_type == "stat") {
+                            if (sg_data[sg_prev_row][index] == sg_type) {
+                                jQuery(this).css("border-top", "none");
+                            } else {
+                                // this takes care of stats cells above or below stats cells when the rows have differentcolumn counts
+                                if (sg_data[sg_prev_row][index].length != sg_cols) {
+                                    if (sg_data[sg_prev_row][index + 1] == sg_type || sg_data[sg_prev_row][index - 1] == sg_type) {
+                                        jQuery(this).css("border-top", "none");
+                                    }        
+                                }
+                            }
+                        }
+                    }
+                });
+                sg_data[sg_row_count] = sg_types;
+                sg_row_count++;
+            });
+            console.log(sg_data);
+        }
+
+        if (jQuery(window).width() > 767) {
+            cseStatGridBorders();
+        }
+
+    }
+
+});
